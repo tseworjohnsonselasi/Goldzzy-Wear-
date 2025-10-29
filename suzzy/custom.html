@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Orders - Goldzzy Wear</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom Orders Specific Styles */
+        .custom-page {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .custom-process {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .process-step {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .process-step::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .process-step:hover::before {
+            left: 100%;
+        }
+
+        .process-step:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0 auto 1.5rem;
+            position: relative;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .process-step h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .process-step p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Staggered animations */
+        .process-step:nth-child(1) { animation-delay: 0.1s; }
+        .process-step:nth-child(2) { animation-delay: 0.2s; }
+        .process-step:nth-child(3) { animation-delay: 0.3s; }
+        .process-step:nth-child(4) { animation-delay: 0.4s; }
+
+        .custom-form-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+            margin-bottom: 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .custom-form-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .form-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .form-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .custom-form {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInRight 0.6s ease-out forwards;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(6) { animation-delay: 0.6s; }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .measurements-section {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            animation: fadeInUp 0.8s ease-out 0.7s both;
+        }
+
+        .measurements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+        }
+
+        .file-upload {
+            border: 2px dashed var(--light-gray);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .file-upload.dragover {
+            border-color: var(--primary);
+            background: rgba(212, 175, 55, 0.1);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .file-input {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            animation: bounceIn 1s ease-out 1s both;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .design-gallery {
+            margin: 4rem 0;
+            animation: fadeInUp 0.8s ease-out 1.2s both;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.8);
+            animation: zoomIn 0.6s ease-out forwards;
+        }
+
+        .gallery-item:nth-child(1) { animation-delay: 1.3s; }
+        .gallery-item:nth-child(2) { animation-delay: 1.4s; }
+        .gallery-item:nth-child(3) { animation-delay: 1.5s; }
+        .gallery-item:nth-child(4) { animation-delay: 1.6s; }
+
+        .gallery-item:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Enhanced Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale3d(0.8, 0.8, 0.8);
+            }
+            50% {
+                opacity: 1;
+            }
+            to {
+                opacity: 1;
+                transform: scale3d(1, 1, 1);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--primary);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typewriter 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: var(--primary);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .custom-form-section {
+                padding: 2rem;
+            }
+
+            .process-step {
+                padding: 1.5rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .custom-form-section {
+                padding: 1.5rem;
+            }
+
+            .measurements-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Goldzzy <span>Wear</span></a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="collections.html" class="nav-link">Collections</a>
+                <a href="custom.html" class="nav-link active">Custom Orders</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Custom Orders Page -->
+    <section class="custom-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Custom Made Just For You</h1>
+                <p class="typewriter">Create your dream outfit with our bespoke tailoring service</p>
+            </div>
+
+            <!-- Process Steps -->
+            <div class="custom-process">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <i class="fas fa-palette step-icon"></i>
+                    <h3>Design Consultation</h3>
+                    <p>Share your vision with our expert designers. We'll help bring your ideas to life with sketches and fabric samples.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <i class="fas fa-ruler step-icon"></i>
+                    <h3>Precise Measurements</h3>
+                    <p>We take detailed measurements to ensure the perfect fit. Virtual or in-person sessions available.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <i class="fas fa-cut step-icon"></i>
+                    <h3>Expert Crafting</h3>
+                    <p>Our skilled artisans handcraft your garment using premium materials and traditional techniques.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <i class="fas fa-tshirt step-icon"></i>
+                    <h3>Final Fitting</h3>
+                    <p>Try on your creation and request any final adjustments. Perfect fit guaranteed.</p>
+                </div>
+            </div>
+
+            <!-- Custom Order Form -->
+            <div class="custom-form-section">
+                <div class="form-header">
+                    <h2>Start Your Custom Order</h2>
+                    <p>Fill out the form below and our design team will contact you within 24 hours</p>
+                </div>
+
+                <form class="custom-form" id="custom-order-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="name">Full Name *</label>
+                            <input type="text" id="name" class="form-input" required placeholder="Enter your full name">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="email">Email Address *</label>
+                            <input type="email" id="email" class="form-input" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 123-4567">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="occasion">Occasion *</label>
+                            <select id="occasion" class="form-select" required>
+                                <option value="">Select occasion</option>
+                                <option value="wedding">Wedding</option>
+                                <option value="prom">Prom/Formal</option>
+                                <option value="evening">Evening Event</option>
+                                <option value="business">Business Attire</option>
+                                <option value="casual">Casual Wear</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="garment-type">Garment Type *</label>
+                            <select id="garment-type" class="form-select" required>
+                                <option value="">Select garment type</option>
+                                <option value="dress">Dress</option>
+                                <option value="gown">Evening Gown</option>
+                                <option value="suit">Suit/Blazer</option>
+                                <option value="skirt">Skirt</option>
+                                <option value="blouse">Blouse/Top</option>
+                                <option value="kids">Kids Wear</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="budget">Budget Range *</label>
+                            <select id="budget" class="form-select" required>
+                                <option value="">Select budget</option>
+                                <option value="100-300">$100 - $300</option>
+                                <option value="300-600">$300 - $600</option>
+                                <option value="600-1000">$600 - $1,000</option>
+                                <option value="1000+">$1,000+</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label class="form-label" for="description">Design Description *</label>
+                        <textarea id="description" class="form-textarea" required placeholder="Describe your dream outfit in detail. Include style preferences, colors, fabric ideas, and any specific requirements..."></textarea>
+                    </div>
+
+                    <!-- Measurements Section -->
+                    <div class="measurements-section">
+                        <h3 style="margin-bottom: 1rem;">Measurements (Optional)</h3>
+                        <p style="color: var(--gray); margin-bottom: 1.5rem;">Provide your measurements for a more accurate quote. We'll confirm all measurements during consultation.</p>
+                        <div class="measurements-grid">
+                            <div class="form-group">
+                                <label class="form-label" for="bust">Bust (inches)</label>
+                                <input type="number" id="bust" class="form-input" placeholder="36">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="waist">Waist (inches)</label>
+                                <input type="number" id="waist" class="form-input" placeholder="28">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="hips">Hips (inches)</label>
+                                <input type="number" id="hips" class="form-input" placeholder="38">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="height">Height (feet)</label>
+                                <input type="number" id="height" class="form-input" placeholder="5.6">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="form-group full-width">
+                        <label class="form-label">Reference Images (Optional)</label>
+                        <div class="file-upload" id="file-upload-area">
+                            <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                            <h4>Upload Reference Images</h4>
+                            <p>Drag & drop images or click to browse</p>
+                            <p style="font-size: 0.9rem; color: var(--gray);">Max file size: 10MB each (JPG, PNG, PDF)</p>
+                            <input type="file" class="file-input" id="reference-images" multiple accept="image/*,.pdf">
+                        </div>
+                        <div id="file-list" style="margin-top: 1rem;"></div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit Custom Order Request
+                    </button>
+                </form>
+            </div>
+
+            <!-- Design Inspiration Gallery -->
+            <div class="design-gallery">
+                <div class="form-header">
+                    <h2>Design Inspiration</h2>
+                    <p>Browse our previous custom creations for inspiration</p>
+                </div>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="images/Classic White Blouse.jpg" alt="Custom Wedding Gown">
+                        <div class="gallery-overlay">
+                            <h4>Elegant Wedding Gown</h4>
+                            <p>Hand-beaded lace with silk train</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/Business Attire Professional outfits for the modern.jpg" alt="Evening Dress">
+                        <div class="gallery-overlay">
+                            <h4>Evening Cocktail Dress</h4>
+                            <p>Custom sequin embroidery</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/Casual Summer Dress.jpg" alt="Kids Custom Dress">
+                        <div class="gallery-overlay">
+                            <h4>Kids Party Dress</h4>
+                            <p>Custom floral patterns</p>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="images/weeding.jpg" alt="Business Attire">
+                        <div class="gallery-overlay">
+                            <h4>Custom Business Suit</h4>
+                            <p>Premium wool blend</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Goldzzy Wear</h3>
+                    <p>Premium fashion for women and kids. Custom designs tailored to perfection.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.pinterest.com/"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="custom.html">Custom Orders</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="faq.html">Shipping & Returns</a></li>
+                        <li><a href="faq.html">Size Guide</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="faq.html">Privacy Policy</a></li>
+                        <li><a href="faq.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>Accra Ghana</li>
+                        <li><i class="fas fa-phone"></i> +233 53 098 7551</li>
+                        <li><i class="fas fa-envelope"></i> info@goldzzywear.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Goldzzy Wear. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+        // Custom Orders Specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            initCustomForm();
+            initFileUpload();
+            initGalleryInteractions();
+        });
+
+        function initCustomForm() {
+            const form = document.getElementById('custom-order-form');
+            const submitBtn = form.querySelector('.submit-btn');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Show loading state
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-spinner loading-spinner"></i> Processing Your Request...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Form validation
+                    if (validateForm()) {
+                        // Success animation
+                        animateElement(submitBtn, 'bounceIn', 600);
+                        showNotification('Your custom order request has been submitted! Our design team will contact you within 24 hours.', 'success');
+                        
+                        // Reset form
+                        form.reset();
+                        document.getElementById('file-list').innerHTML = '';
+                        
+                        // Add celebration animation
+                        celebrateSubmission();
+                    } else {
+                        showNotification('Please fill in all required fields correctly.', 'error');
+                    }
+                    
+                    // Reset button
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+
+            // Add real-time validation
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('blur', function() {
+                    validateField(this);
+                });
+                
+                input.addEventListener('input', function() {
+                    if (this.classList.contains('error')) {
+                        validateField(this);
+                    }
+                });
+            });
+        }
+
+        function validateForm() {
+            const requiredFields = document.querySelectorAll('[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+
+        function validateField(field) {
+            const value = field.value.trim();
+            let isValid = true;
+            
+            // Remove existing error styling
+            field.classList.remove('error');
+            
+            if (field.hasAttribute('required') && !value) {
+                isValid = false;
+            } else if (field.type === 'email' && value) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(value)) {
+                    isValid = false;
+                }
+            }
+            
+            if (!isValid) {
+                field.classList.add('error');
+                field.style.borderColor = '#ff4757';
+                field.style.boxShadow = '0 0 0 3px rgba(255, 71, 87, 0.1)';
+                
+                // Shake animation for error
+                animateElement(field, 'shake', 600);
+            } else {
+                field.style.borderColor = '';
+                field.style.boxShadow = '';
+            }
+            
+            return isValid;
+        }
+
+        function initFileUpload() {
+            const fileUploadArea = document.getElementById('file-upload-area');
+            const fileInput = document.getElementById('reference-images');
+            const fileList = document.getElementById('file-list');
+            
+            // Drag and drop functionality
+            fileUploadArea.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            
+            fileUploadArea.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+            
+            fileUploadArea.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                handleFiles(e.dataTransfer.files);
+            });
+            
+            fileInput.addEventListener('change', function(e) {
+                handleFiles(this.files);
+            });
+            
+            function handleFiles(files) {
+                if (files.length > 0) {
+                    fileList.innerHTML = '';
+                    
+                    Array.from(files).forEach((file, index) => {
+                        if (file.size > 10 * 1024 * 1024) {
+                            showNotification(`File "${file.name}" is too large. Maximum size is 10MB.`, 'error');
+                            return;
+                        }
+                        
+                        const fileItem = document.createElement('div');
+                        fileItem.style.cssText = `
+                            display: flex;
+                            align-items: center;
+                            justify-content: space-between;
+                            padding: 10px;
+                            background: #f8f9fa;
+                            border-radius: 5px;
+                            margin-bottom: 5px;
+                            animation: slideInRight 0.3s ease-out ${index * 0.1}s both;
+                        `;
+                        
+                        fileItem.innerHTML = `
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-file-image" style="color: var(--primary);"></i>
+                                <span>${file.name}</span>
+                                <small style="color: var(--gray);">(${(file.size / 1024 / 1024).toFixed(2)} MB)</small>
+                            </div>
+                            <button type="button" onclick="removeFile(this)" style="background: none; border: none; color: #ff4757; cursor: pointer;">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        
+                        fileList.appendChild(fileItem);
+                    });
+                    
+                    // Animate file upload area
+                    animateElement(fileUploadArea, 'bounceIn', 600);
+                }
+            }
+            
+            // Make function global for remove button
+            window.removeFile = function(button) {
+                const fileItem = button.closest('div');
+                animateElement(fileItem, 'zoomIn', 300);
+                
+                setTimeout(() => {
+                    fileItem.remove();
+                    
+                    if (fileList.children.length === 0) {
+                        fileList.innerHTML = '';
+                    }
+                }, 300);
+            };
+        }
+
+        function initGalleryInteractions() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    // In a real application, this would open a lightbox/modal
+                    const title = this.querySelector('h4').textContent;
+                    showNotification(`Viewing: ${title} - Lightbox feature coming soon!`, 'success');
+                    
+                    // Add click animation
+                    animateElement(this, 'tada', 600);
+                });
+            });
+        }
+
+        function celebrateSubmission() {
+            // Create celebration elements
+            for (let i = 0; i < 20; i++) {
+                createConfetti();
+            }
+            
+            // Animate the entire form section
+            const formSection = document.querySelector('.custom-form-section');
+            animateElement(formSection, 'tada', 1000);
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.style.cssText = `
+                position: fixed;
+                width: 10px;
+                height: 10px;
+                background: var(--primary);
+                top: -20px;
+                left: ${Math.random() * 100}vw;
+                border-radius: 2px;
+                z-index: 10000;
+                pointer-events: none;
+            `;
+            
+            document.body.appendChild(confetti);
+            
+            // Animate confetti falling
+            confetti.animate([
+                {
+                    transform: 'translateY(0) rotate(0deg)',
+                    opacity: 1
+                },
+                {
+                    transform: `translateY(${window.innerHeight}px) rotate(${360 + Math.random() * 360}deg)`,
+                    opacity: 0
+                }
+            ], {
+                duration: 2000 + Math.random() * 1000,
+                easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+            });
+            
+            // Remove after animation
+            setTimeout(() => {
+                if (confetti.parentNode) {
+                    confetti.parentNode.removeChild(confetti);
+                }
+            }, 3000);
+        }
+
+        // Enhanced shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-5px); }
+                75% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

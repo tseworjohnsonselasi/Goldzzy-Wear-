@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Collections - Goldzzy Wear</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Collections Specific Styles */
+        .collections-page {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .collection-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .filter-btn:hover::before {
+            left: 100%;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .filter-btn:hover:not(.active) {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-image {
+            height: 350px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: var(--dark);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 2;
+            animation: pulse 2s infinite;
+        }
+
+        .product-actions {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            display: flex;
+            gap: 0.5rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 2;
+        }
+
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .action-btn {
+            width: 40px;
+            height: 40px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .action-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .product-content {
+            padding: 1.5rem;
+        }
+
+        .product-category {
+            color: var(--primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .product-sizes {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            width: 35px;
+            height: 35px;
+            border: 1px solid var(--light-gray);
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .size-btn:hover {
+            border-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .size-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: var(--dark);
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--dark);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-to-cart-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .add-to-cart-btn:hover::before {
+            left: 100%;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+        }
+
+        .load-more {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .featured-collection {
+            margin: 5rem 0;
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-collection::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        /* Enhanced Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        .shimmer {
+            animation: shimmer 2s infinite linear;
+            background: linear-gradient(to right, #f6f7f8 4%, #edeef1 25%, #f6f7f8 36%);
+            background-size: 1000px 100%;
+        }
+
+        /* Staggered animations for product cards */
+        .product-card:nth-child(1) { animation-delay: 0.1s; }
+        .product-card:nth-child(2) { animation-delay: 0.2s; }
+        .product-card:nth-child(3) { animation-delay: 0.3s; }
+        .product-card:nth-child(4) { animation-delay: 0.4s; }
+        .product-card:nth-child(5) { animation-delay: 0.5s; }
+        .product-card:nth-child(6) { animation-delay: 0.6s; }
+        .product-card:nth-child(7) { animation-delay: 0.7s; }
+        .product-card:nth-child(8) { animation-delay: 0.8s; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 1.5rem;
+            }
+
+            .product-image {
+                height: 300px;
+            }
+
+            .collection-filters {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .product-actions {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Goldzzy <span>Wear</span></a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="collections.html" class="nav-link active">Collections</a>
+                <a href="custom.html" class="nav-link">Custom Orders</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Collections Page -->
+    <section class="collections-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Our Collections</h1>
+                <p>Discover our exquisite range of premium fashion for women and kids. Each piece is crafted with attention to detail and quality.</p>
+            </div>
+
+            <div class="collection-filters">
+                <button class="filter-btn active" data-filter="all">All Collections</button>
+                <button class="filter-btn" data-filter="evening">Dinner Wear</button>
+                <button class="filter-btn" data-filter="casual">Traditional Wear</button>
+                <button class="filter-btn" data-filter="kids">Kids Wear</button>
+                <button class="filter-btn" data-filter="bridal">Wedding Gown</button>
+                <button class="filter-btn" data-filter="accessories">Office Wear</button>
+            </div>
+
+            <div class="products-grid" id="products-grid">
+                <!-- Products will be loaded dynamically -->
+            </div>
+
+            <div class="load-more">
+                <button class="btn btn-primary" id="load-more-btn">
+                    <i class="fas fa-spinner loading-spinner" style="display: none;"></i>
+                    <span>Load More Products</span>
+                </button>
+            </div>
+
+            <!-- Featured Collection Section -->
+            <div class="featured-collection">
+                <div class="container">
+                    <div class="page-header">
+                        <h1>Goldzzy Wear 2025</h1>
+                        <p>Discover our exclusive summer lineup featuring lightweight fabrics and vibrant colors</p>
+                        <a href="collections.html" class="btn btn-primary" style="margin-top: 1rem;">Explore Collection</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Goldzzy Wear</h3>
+                    <p>Premium fashion for women and kids. Custom designs tailored to perfection.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.pinterest.com/"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="custom.html">Custom Orders</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="faq.html">Shipping & Returns</a></li>
+                        <li><a href="faq.html">Size Guide</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="faq.html">Privacy Policy</a></li>
+                        <li><a href="faq.html">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>Accra Ghana</li>
+                        <li><i class="fas fa-phone"></i> +233 53 098 7551</li>
+                        <li><i class="fas fa-envelope"></i> info@goldzzywear.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Goldzzy Wear. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+        // Collections-specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProducts('all');
+            initFilterButtons();
+            initProductInteractions();
+        });
+
+        // Mock product data
+        const products = {
+            evening: [
+                { id: 1, name: 'Elegant Evening Gown', price: 299, category: 'Dinner Wear', image: 'images/Elegant.JPG', badge: 'Bestseller' },
+                { id: 2, name: 'Sparkling Cocktail Dress', price: 199, category: 'Dinner Wear', image: 'images/sparkling.JPG', badge: 'New' },
+                { id: 3, name: 'Velvet Maxi Dress', price: 249, category: 'Dinner Wear', image: 'images/Velvet.JPG' },
+                { id: 4, name: 'Silk Evening Dress', price: 279, category: 'Dinner Wear', image: 'images/Silk.JPG', badge: 'Limited' }
+            ],
+            casual: [
+                { id: 5, name: 'Comfortable Day Dress', price: 89, category: 'Traditional Wear', image: 'images/Traditional1.JPG' },
+                { id: 6, name: 'Chic Summer Outfit', price: 79, category: 'Traditional Wear', image: 'images/Traditional2.JPG', badge: 'Sale' },
+                { id: 7, name: 'Casual Linen Dress', price: 95, category: 'Traditional Wear', image: 'images/Traditional3.JPG' },
+                { id: 8, name: 'Everyday Comfort Wear', price: 65, category: 'Traditional Wear', image: 'images/Traditional4.JPG' }
+            ],
+            kids: [
+                { id: 9, name: 'Adorable Kids Dress', price: 49, category: 'kids', image: 'images/kids4.JPG', badge: 'Popular' },
+                { id: 10, name: 'Playful Kids Outfit', price: 45, category: 'kids', image: 'images/kids3.JPG' },
+                { id: 11, name: 'Kids Party Dress', price: 55, category: 'kids', image: 'images/kids2.JPG', badge: 'New' },
+                { id: 12, name: 'Casual Kids Wear', price: 39, category: 'kids', image: 'images/kids1.JPG' }
+            ],
+            bridal: [
+                { id: 13, name: 'Elegant Wedding Gown', price: 899, category: 'bridal', image: 'images/Wedding1.JPG', badge: 'Custom' },
+                { id: 14, name: 'Bridal Party Dress', price: 199, category: 'bridal', image: 'images/Wedding2.JPG' }
+                
+                
+            ],
+            accessories: [
+                { id: 15, name: 'Designer Handbag', price: 129, category: 'Office Wear', image: 'images/office1.JPG', badge: 'Luxury' },
+                { id: 16, name: 'Elegant Scarf', price: 45, category: 'Office Wear', image: 'images/office2.JPG' }
+            ]
+        };
+
+        function loadProducts(category = 'all') {
+            const productsGrid = document.getElementById('products-grid');
+            let productsToShow = [];
+
+            if (category === 'all') {
+                Object.values(products).forEach(categoryProducts => {
+                    productsToShow = productsToShow.concat(categoryProducts);
+                });
+            } else {
+                productsToShow = products[category] || [];
+            }
+
+            // Shuffle products for variety
+            productsToShow = shuffleArray(productsToShow);
+
+            let productsHTML = '';
+            productsToShow.forEach(product => {
+                productsHTML += `
+                    <div class="product-card" data-category="${product.category}" data-id="${product.id}">
+                        ${product.badge ? `<span class="product-badge">${product.badge}</span>` : ''}
+                        <div class="product-image">
+                            <img src="${product.image}" alt="${product.name}">
+                            <div class="product-actions">
+                                <button class="action-btn" onclick="addToWishlist(${product.id})">
+                                    <i class="far fa-heart"></i>
+                                </button>
+                                <button class="action-btn" onclick="quickView(${product.id})">
+                                    <i class="far fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="product-content">
+                            <span class="product-category">${product.category}</span>
+                            <h3 class="product-title">${product.name}</h3>
+                            <div class="product-price">$${product.price}</div>
+                            <div class="product-sizes">
+                                <button class="size-btn" data-size="XS">XS</button>
+                                <button class="size-btn active" data-size="S">S</button>
+                                <button class="size-btn" data-size="M">M</button>
+                                <button class="size-btn" data-size="L">L</button>
+                                <button class="size-btn" data-size="XL">XL</button>
+                            </div>
+                            <button class="add-to-cart-btn" onclick="addToCartWithAnimation(${product.id}, '${product.name}', ${product.price}, '${product.image}')">
+                                <i class="fas fa-shopping-bag"></i>
+                                Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            productsGrid.innerHTML = productsHTML;
+            
+            // Re-initialize product interactions
+            initProductInteractions();
+        }
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        function initFilterButtons() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Load products for selected category
+                    const filter = this.getAttribute('data-filter');
+                    loadProducts(filter);
+                    
+                    // Add animation to filter change
+                    animateElement(this, 'bounceIn', 600);
+                });
+            });
+        }
+
+        function initProductInteractions() {
+            // Size selection
+            const sizeButtons = document.querySelectorAll('.size-btn');
+            sizeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const parent = this.closest('.product-sizes');
+                    parent.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Add click animation
+                    animateElement(this, 'bounceIn', 300);
+                });
+            });
+
+            // Wishlist functionality
+            window.addToWishlist = function(productId) {
+                const productCard = document.querySelector(`.product-card[data-id="${productId}"]`);
+                const wishlistBtn = productCard.querySelector('.action-btn:first-child');
+                const icon = wishlistBtn.querySelector('i');
+                
+                icon.classList.toggle('far');
+                icon.classList.toggle('fas');
+                icon.classList.toggle('text-danger');
+                
+                animateElement(wishlistBtn, 'tada', 600);
+                showNotification('Added to wishlist!', 'success');
+            };
+
+            // Quick view functionality
+            window.quickView = function(productId) {
+                // In a real application, this would open a modal with product details
+                showNotification('Quick view feature coming soon!', 'success');
+            };
+        }
+
+        // Enhanced add to cart with animation
+        window.addToCartWithAnimation = function(productId, productName, price, image) {
+            // Add to cart logic
+            addToCart(productId, productName, price, image);
+            
+            // Create flying item animation
+            const productCard = document.querySelector(`.product-card[data-id="${productId}"]`);
+            const button = productCard.querySelector('.add-to-cart-btn');
+            const buttonRect = button.getBoundingClientRect();
+            
+            const flyingItem = document.createElement('div');
+            flyingItem.style.position = 'fixed';
+            flyingItem.style.width = '50px';
+            flyingItem.style.height = '50px';
+            flyingItem.style.borderRadius = '50%';
+            flyingItem.style.background = `url(${image}) center/cover`;
+            flyingItem.style.boxShadow = '0 0 10px rgba(0,0,0,0.3)';
+            flyingItem.style.zIndex = '10000';
+            flyingItem.style.pointerEvents = 'none';
+            
+            flyingItem.style.left = `${buttonRect.left + buttonRect.width/2 - 25}px`;
+            flyingItem.style.top = `${buttonRect.top + buttonRect.height/2 - 25}px`;
+            
+            document.body.appendChild(flyingItem);
+            
+            // Get cart icon position
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartRect = cartIcon.getBoundingClientRect();
+            
+            // Animate to cart
+            flyingItem.animate([
+                {
+                    transform: 'translate(0, 0) scale(1)',
+                    opacity: 1
+                },
+                {
+                    transform: `translate(${cartRect.left - buttonRect.left}px, ${cartRect.top - buttonRect.top}px) scale(0.5)`,
+                    opacity: 0.5
+                },
+                {
+                    transform: `translate(${cartRect.left - buttonRect.left + 25}px, ${cartRect.top - buttonRect.top + 25}px) scale(0.1)`,
+                    opacity: 0
+                }
+            ], {
+                duration: 1000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+            
+            // Remove element after animation
+            setTimeout(() => {
+                if (flyingItem.parentNode) {
+                    flyingItem.parentNode.removeChild(flyingItem);
+                }
+            }, 1000);
+            
+            // Animate cart icon
+            animateElement(cartIcon, 'tada', 600);
+            
+            // Animate the button
+            animateElement(button, 'bounceIn', 600);
+        };
+
+        // Load more products functionality
+        document.getElementById('load-more-btn').addEventListener('click', function() {
+            const spinner = this.querySelector('.loading-spinner');
+            const text = this.querySelector('span');
+            
+            spinner.style.display = 'inline-block';
+            text.textContent = 'Loading...';
+            this.disabled = true;
+            
+            // Simulate loading more products
+            setTimeout(() => {
+                // In a real application, this would fetch more products from an API
+                spinner.style.display = 'none';
+                text.textContent = 'Load More Products';
+                this.disabled = false;
+                
+                showNotification('More products loaded!', 'success');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

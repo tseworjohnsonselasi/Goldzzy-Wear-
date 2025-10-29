@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Help Center - Goldzzy Wear</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* FAQ Page Specific Styles */
+        .faq-page {
+            padding: 120px 0 80px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .help-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .category-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .category-card:hover::before {
+            left: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 1.5rem;
+            transition: all 0.3s ease;
+            animation: pulse 3s infinite;
+        }
+
+        .category-card:hover .category-icon {
+            transform: scale(1.1) rotate(10deg);
+            animation: none;
+        }
+
+        .category-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .category-card p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+        }
+
+        .category-link {
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-link {
+            transform: translateX(5px);
+        }
+
+        /* Staggered animations */
+        .category-card:nth-child(1) { animation-delay: 0.1s; }
+        .category-card:nth-child(2) { animation-delay: 0.2s; }
+        .category-card:nth-child(3) { animation-delay: 0.3s; }
+        .category-card:nth-child(4) { animation-delay: 0.4s; }
+        .category-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .faq-sections {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 4rem;
+        }
+
+        .section-nav {
+            flex: 0 0 300px;
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+
+        .nav-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        .nav-card h3 {
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+            font-size: 1.3rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .nav-link {
+            padding: 12px 15px;
+            border-radius: 8px;
+            color: var(--gray);
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: var(--primary);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .nav-link.active {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--dark);
+        }
+
+        .nav-link.active::before {
+            transform: scaleY(1);
+        }
+
+        .nav-link:hover:not(.active) {
+            background: rgba(212, 175, 55, 0.05);
+            color: var(--dark);
+            transform: translateX(5px);
+        }
+
+        .section-content {
+            flex: 1;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light-gray);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--light-gray);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: slideInRight 0.6s ease-out forwards;
+        }
+
+        .faq-item:nth-child(1) { animation-delay: 0.1s; }
+        .faq-item:nth-child(2) { animation-delay: 0.2s; }
+        .faq-item:nth-child(3) { animation-delay: 0.3s; }
+        .faq-item:nth-child(4) { animation-delay: 0.4s; }
+        .faq-item:nth-child(5) { animation-delay: 0.5s; }
+
+        .faq-item:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: white;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .faq-icon {
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background: rgba(212, 175, 55, 0.02);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+
+        .policy-content, .terms-content {
+            line-height: 1.8;
+            color: var(--gray);
+        }
+
+        .policy-content h3, .terms-content h3 {
+            color: var(--dark);
+            margin: 2rem 0 1rem;
+            font-size: 1.3rem;
+        }
+
+        .policy-content p, .terms-content p {
+            margin-bottom: 1rem;
+        }
+
+        .policy-content ul, .terms-content ul {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .policy-content li, .terms-content li {
+            margin-bottom: 0.5rem;
+            position: relative;
+        }
+
+        .policy-content li::before, .terms-content li::before {
+            content: '•';
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: -1rem;
+        }
+
+        .size-guide {
+            text-align: center;
+        }
+
+        .size-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            animation: zoomIn 0.6s ease-out;
+        }
+
+        .size-table th {
+            background: var(--primary);
+            color: var(--dark);
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        .size-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--light-gray);
+            transition: all 0.3s ease;
+        }
+
+        .size-table tr:hover td {
+            background: rgba(212, 175, 55, 0.05);
+            transform: scale(1.02);
+        }
+
+        .size-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .contact-support {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--dark);
+            padding: 3rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 4rem;
+            position: relative;
+            overflow: hidden;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .contact-support::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        .contact-support h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-support p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Enhanced Animations */
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale3d(0.8, 0.8, 0.8);
+            }
+            50% {
+                opacity: 1;
+            }
+            to {
+                opacity: 1;
+                transform: scale3d(1, 1, 1);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-right: 3px solid var(--primary);
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typewriter 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to {
+                border-color: transparent;
+            }
+            50% {
+                border-color: var(--primary);
+            }
+        }
+
+        /* Floating animation for support section */
+        .contact-support {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .faq-sections {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .section-nav {
+                position: static;
+                flex: none;
+            }
+
+            .nav-card {
+                text-align: center;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-link {
+                flex: 1;
+                min-width: 120px;
+                text-align: center;
+            }
+
+            .nav-link::before {
+                width: 100%;
+                height: 4px;
+                top: auto;
+                bottom: 0;
+                transform: scaleX(0);
+            }
+
+            .nav-link.active::before {
+                transform: scaleX(1);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+
+            .help-categories {
+                grid-template-columns: 1fr;
+            }
+
+            .content-section {
+                padding: 2rem;
+            }
+
+            .size-table {
+                font-size: 0.9rem;
+            }
+
+            .contact-support {
+                padding: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .content-section {
+                padding: 1.5rem;
+            }
+
+            .nav-links {
+                flex-direction: column;
+            }
+
+            .category-card {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html">Goldzzy <span>Wear</span></a>
+            </div>
+            <div class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="collections.html" class="nav-link">Collections</a>
+                <a href="custom.html" class="nav-link">Custom Orders</a>
+                <a href="about.html" class="nav-link">About</a>
+                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="cart.html" class="nav-link cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- FAQ Page -->
+    <section class="faq-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>Help Center</h1>
+                <p class="typewriter">Find answers to all your questions about Goldzzy Wear</p>
+            </div>
+
+            <!-- Help Categories -->
+            <div class="help-categories">
+                <div class="category-card" data-section="shipping">
+                    <div class="category-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <h3>Shipping & Returns</h3>
+                    <p>Information about delivery times, tracking, and return policies</p>
+                    <a href="#shipping" class="category-link">Learn More <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card" data-section="size-guide">
+                    <div class="category-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Size Guide</h3>
+                    <p>Find your perfect fit with our comprehensive sizing charts</p>
+                    <a href="#size-guide" class="category-link">View Guide <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card" data-section="faq">
+                    <div class="category-icon">
+                        <i class="fas fa-question-circle"></i>
+                    </div>
+                    <h3>FAQ</h3>
+                    <p>Answers to frequently asked questions about our products and services</p>
+                    <a href="#faq" class="category-link">View FAQs <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card" data-section="privacy">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Privacy Policy</h3>
+                    <p>How we protect and use your personal information</p>
+                    <a href="#privacy" class="category-link">Read Policy <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <div class="category-card" data-section="terms">
+                    <div class="category-icon">
+                        <i class="fas fa-file-contract"></i>
+                    </div>
+                    <h3>Terms & Conditions</h3>
+                    <p>Our terms of service and conditions of use</p>
+                    <a href="#terms" class="category-link">View Terms <i class="fas fa-arrow-right"></i></a>
+                </div>
+            </div>
+
+            <!-- FAQ Sections -->
+            <div class="faq-sections">
+                <!-- Navigation -->
+                <div class="section-nav">
+                    <div class="nav-card">
+                        <h3>Help Topics</h3>
+                        <div class="nav-links">
+                            <div class="nav-link active" data-section="shipping">Shipping & Returns</div>
+                            <div class="nav-link" data-section="size-guide">Size Guide</div>
+                            <div class="nav-link" data-section="faq">FAQ</div>
+                            <div class="nav-link" data-section="privacy">Privacy Policy</div>
+                            <div class="nav-link" data-section="terms">Terms & Conditions</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content -->
+                <div class="section-content">
+                    <!-- Shipping & Returns -->
+                    <div class="content-section active" id="shipping-section">
+                        <div class="section-header">
+                            <h2>Shipping & Returns</h2>
+                            <p>Everything you need to know about delivery and returns</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                What are your shipping options and delivery times?
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>We offer several shipping options to meet your needs:</p>
+                                <ul>
+                                    <li><strong>Standard Shipping:</strong> 5-7 business days - $7.99</li>
+                                    <li><strong>Express Shipping:</strong> 2-3 business days - $14.99</li>
+                                    <li><strong>Overnight Shipping:</strong> Next business day - $24.99</li>
+                                    <li><strong>Free Shipping:</strong> On all orders over $200</li>
+                                </ul>
+                                <p>Delivery times start from when your order is shipped. You'll receive tracking information via email once your order is on its way.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                What is your return policy?
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>We want you to love your Goldzzy Wear purchase. If you're not completely satisfied, you can return unworn items in their original packaging within 30 days of delivery.</p>
+                                <p><strong>Return Conditions:</strong></p>
+                                <ul>
+                                    <li>Items must be unworn, unwashed, and in original condition</li>
+                                    <li>All original tags must be attached</li>
+                                    <li>Custom orders are final sale and cannot be returned</li>
+                                    <li>Return shipping costs are the responsibility of the customer</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                How do I track my order?
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Once your order ships, you'll receive a confirmation email with your tracking number and a link to track your package. You can also track your order by logging into your account on our website and visiting the "Order History" section.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                Do you ship internationally?
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Yes! We ship to over 50 countries worldwide. International shipping costs and delivery times vary by location. Additional customs fees and import duties may apply and are the responsibility of the customer.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Size Guide -->
+                    <div class="content-section" id="size-guide-section">
+                        <div class="section-header">
+                            <h2>Size Guide</h2>
+                            <p>Find your perfect fit with our detailed sizing charts</p>
+                        </div>
+
+                        <div class="size-guide">
+                            <h3>Women's Clothing Size Chart</h3>
+                            <table class="size-table">
+                                <thead>
+                                    <tr>
+                                        <th>Size</th>
+                                        <th>Bust (inches)</th>
+                                        <th>Waist (inches)</th>
+                                        <th>Hips (inches)</th>
+                                        <th>US Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>XS</td>
+                                        <td>32-33</td>
+                                        <td>24-25</td>
+                                        <td>34-35</td>
+                                        <td>0-2</td>
+                                    </tr>
+                                    <tr>
+                                        <td>S</td>
+                                        <td>34-35</td>
+                                        <td>26-27</td>
+                                        <td>36-37</td>
+                                        <td>4-6</td>
+                                    </tr>
+                                    <tr>
+                                        <td>M</td>
+                                        <td>36-37</td>
+                                        <td>28-29</td>
+                                        <td>38-39</td>
+                                        <td>8-10</td>
+                                    </tr>
+                                    <tr>
+                                        <td>L</td>
+                                        <td>38-40</td>
+                                        <td>30-32</td>
+                                        <td>40-42</td>
+                                        <td>12-14</td>
+                                    </tr>
+                                    <tr>
+                                        <td>XL</td>
+                                        <td>42-44</td>
+                                        <td>34-36</td>
+                                        <td>44-46</td>
+                                        <td>16-18</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <h3>Kids Size Chart</h3>
+                            <table class="size-table">
+                                <thead>
+                                    <tr>
+                                        <th>Size</th>
+                                        <th>Height</th>
+                                        <th>Weight</th>
+                                        <th>Age</th>
+                                        <th>Chest</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2T</td>
+                                        <td>33-35"</td>
+                                        <td>28-30 lbs</td>
+                                        <td>2 years</td>
+                                        <td>20"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>3T</td>
+                                        <td>35-38"</td>
+                                        <td>30-33 lbs</td>
+                                        <td>3 years</td>
+                                        <td>21"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>4T</td>
+                                        <td>38-41"</td>
+                                        <td>33-37 lbs</td>
+                                        <td>4 years</td>
+                                        <td>22"</td>
+                                    </tr>
+                                    <tr>
+                                        <td>5T</td>
+                                        <td>41-44"</td>
+                                        <td>37-42 lbs</td>
+                                        <td>5 years</td>
+                                        <td>23"</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                            <div class="faq-item">
+                                <button class="faq-question">
+                                    How to measure yourself correctly?
+                                    <i class="fas fa-chevron-down faq-icon"></i>
+                                </button>
+                                <div class="faq-answer">
+                                    <p><strong>Bust:</strong> Measure around the fullest part of your bust, keeping the tape level</p>
+                                    <p><strong>Waist:</strong> Measure around the narrowest part of your natural waist</p>
+                                    <p><strong>Hips:</strong> Measure around the fullest part of your hips</p>
+                                    <p><strong>For the most accurate fit:</strong> Wear lightweight clothing and stand naturally while measuring. Keep the measuring tape snug but not tight.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- FAQ -->
+                    <div class="content-section" id="faq-section">
+                        <div class="section-header">
+                            <h2>Frequently Asked Questions</h2>
+                            <p>Quick answers to common questions</p>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                How do I care for my Goldzzy Wear garments?
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Each garment comes with specific care instructions. Generally, we recommend:</p>
+                                <ul>
+                                    <li>Hand wash in cold water or dry clean for delicate items</li>
+                                    <li>Use mild detergent</li>
+                                    <li>Lay flat to dry</li>
+                                    <li>Iron on low heat if needed</li>
+                                    <li>Store in a cool, dry place</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                Can I modify my custom order after placing it?
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>Modifications to custom orders are possible within 24 hours of placing your order. After this period, changes may not be possible as production begins. Contact our customer service team immediately if you need to make changes.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                What payment methods do you accept?
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>We accept all major credit cards (Visa, MasterCard, American Express, Discover), PayPal, Apple Pay, and Google Pay. All payments are processed securely through encrypted channels.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                How do I contact customer service?
+                                <i class="fas fa-chevron-down faq-icon"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p>You can reach our customer service team through:</p>
+                                <ul>
+                                    <li><strong>Email:</strong> support@goldzzywear.com</li>
+                                    <li><strong>Phone:</strong> +1 (555) 123-4567 (Mon-Fri, 9AM-6PM EST)</li>
+                                    <li><strong>Live Chat:</strong> Available on our website during business hours</li>
+                                    <li><strong>Contact Form:</strong> Available on our Contact page</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Policy -->
+                    <div class="content-section" id="privacy-section">
+                        <div class="section-header">
+                            <h2>Privacy Policy</h2>
+                            <p>How we protect and use your information</p>
+                        </div>
+                        <div class="policy-content">
+                            <h3>Information We Collect</h3>
+                            <p>We collect information you provide directly to us, such as when you create an account, make a purchase, or contact us for support. This may include:</p>
+                            <ul>
+                                <li>Personal identification information (name, email, phone number)</li>
+                                <li>Shipping and billing address</li>
+                                <li>Payment information</li>
+                                <li>Size and measurement details for custom orders</li>
+                            </ul>
+
+                            <h3>How We Use Your Information</h3>
+                            <p>We use the information we collect to:</p>
+                            <ul>
+                                <li>Process and fulfill your orders</li>
+                                <li>Provide customer support</li>
+                                <li>Send you important account-related information</li>
+                                <li>Personalize your shopping experience</li>
+                                <li>Improve our products and services</li>
+                            </ul>
+
+                            <h3>Data Security</h3>
+                            <p>We implement appropriate security measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+                        </div>
+                    </div>
+
+                    <!-- Terms & Conditions -->
+                    <div class="content-section" id="terms-section">
+                        <div class="section-header">
+                            <h2>Terms & Conditions</h2>
+                            <p>Our terms of service and conditions of use</p>
+                        </div>
+                        <div class="terms-content">
+                            <h3>Acceptance of Terms</h3>
+                            <p>By accessing and using Goldzzy Wear's website and services, you accept and agree to be bound by these Terms and Conditions.</p>
+
+                            <h3>Products and Services</h3>
+                            <p>All products are subject to availability. We reserve the right to limit quantities and refuse service. Prices are subject to change without notice.</p>
+
+                            <h3>Custom Orders</h3>
+                            <p>Custom orders require a 50% deposit at the time of order placement. The remaining balance is due before shipment. Custom orders cannot be cancelled once production has begun.</p>
+
+                            <h3>Intellectual Property</h3>
+                            <p>All content on this website, including designs, text, graphics, and logos, is the property of Goldzzy Wear and protected by copyright laws.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Support -->
+            <div class="contact-support">
+                <h3>Still Need Help?</h3>
+                <p>Our customer service team is here to assist you with any questions or concerns</p>
+                <a href="contact.html" class="btn btn-primary">Contact Support</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Goldzzy Wear</h3>
+                    <p>Premium fashion for women and kids. Custom designs tailored to perfection.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="collections.html">Collections</a></li>
+                        <li><a href="custom.html">Custom Orders</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="faq.html#shipping">Shipping & Returns</a></li>
+                        <li><a href="faq.html#size-guide">Size Guide</a></li>
+                        <li><a href="faq.html#faq">FAQ</a></li>
+                        <li><a href="faq.html#privacy">Privacy Policy</a></li>
+                        <li><a href="faq.html#terms">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Fashion Ave, New York, NY</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@goldzzywear.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Goldzzy Wear. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+    <script>
+        // FAQ Page Specific JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            initFAQNavigation();
+            initFAQAccordions();
+            initCategoryCards();
+        });
+
+        function initFAQNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const categoryCards = document.querySelectorAll('.category-card');
+            const contentSections = document.querySelectorAll('.content-section');
+
+            function showSection(sectionId) {
+                // Hide all sections
+                contentSections.forEach(section => {
+                    section.classList.remove('active');
+                    section.style.display = 'none';
+                });
+
+                // Remove active class from all nav links
+                navLinks.forEach(link => link.classList.remove('active'));
+
+                // Show selected section
+                const targetSection = document.getElementById(`${sectionId}-section`);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    targetSection.style.display = 'block';
+                    
+                    // Add entrance animation
+                    animateElement(targetSection, 'fadeInUp', 600);
+                }
+
+                // Add active class to corresponding nav link
+                const activeNavLink = document.querySelector(`.nav-link[data-section="${sectionId}"]`);
+                if (activeNavLink) {
+                    activeNavLink.classList.add('active');
+                }
+            }
+
+            // Nav link click events
+            navLinks.forEach(link => {
+                link.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                    
+                    // Add click animation
+                    animateElement(this, 'bounceIn', 300);
+                });
+            });
+
+            // Category card click events
+            categoryCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    showSection(sectionId);
+                    
+                    // Add click animation
+                    animateElement(this, 'tada', 600);
+                });
+            });
+
+            // Handle URL hash
+            if (window.location.hash) {
+                const sectionId = window.location.hash.substring(1);
+                showSection(sectionId);
+            }
+        }
+
+        function initFAQAccordions() {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', function() {
+                    const isActive = item.classList.contains('active');
+                    
+                    // Close all items
+                    faqItems.forEach(otherItem => {
+                        otherItem.classList.remove('active');
+                    });
+                    
+                    // Open clicked item if it wasn't active
+                    if (!isActive) {
+                        item.classList.add('active');
+                        
+                        // Add opening animation
+                        const answer = item.querySelector('.faq-answer');
+                        animateElement(answer, 'fadeInUp', 400);
+                    }
+                });
+            });
+
+            // Open first FAQ item by default
+            if (faqItems.length > 0) {
+                faqItems[0].classList.add('active');
+            }
+        }
+
+        function initCategoryCards() {
+            const categoryCards = document.querySelectorAll('.category-card');
+            
+            categoryCards.forEach((card, index) => {
+                // Add hover particle effect
+                card.addEventListener('mouseenter', function() {
+                    createHoverParticles(this, index);
+                });
+            });
+        }
+
+        function createHoverParticles(element, index) {
+            const colors = ['#d4af37', '#b8941f', '#ffd700', '#fff8dc'];
+            const particleCount = 8;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: absolute;
+                    width: 6px;
+                    height: 6px;
+                    background: ${colors[index % colors.length]};
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 1;
+                `;
+                
+                const rect = element.getBoundingClientRect();
+                const startX = rect.width / 2;
+                const startY = rect.height / 2;
+                
+                particle.style.left = `${startX}px`;
+                particle.style.top = `${startY}px`;
+                
+                element.appendChild(particle);
+                
+                // Animate particle
+                const angle = (i / particleCount) * Math.PI * 2;
+                const distance = 50 + Math.random() * 50;
+                
+                particle.animate([
+                    {
+                        transform: 'translate(0, 0) scale(1)',
+                        opacity: 1
+                    },
+                    {
+                        transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`,
+                        opacity: 0
+                    }
+                ], {
+                    duration: 800 + Math.random() * 400,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+                });
+                
+                // Remove particle after animation
+                setTimeout(() => {
+                    if (particle.parentNode) {
+                        particle.parentNode.removeChild(particle);
+                    }
+                }, 1200);
+            }
+        }
+
+        // Enhanced table row animations
+        const tableRows = document.querySelectorAll('.size-table tr');
+        tableRows.forEach((row, index) => {
+            row.style.animationDelay = `${index * 0.1}s`;
+            row.style.animation = 'slideInRight 0.6s ease-out forwards';
+        });
+
+        // Add scroll animations for content sections
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const faqItems = entry.target.querySelectorAll('.faq-item');
+                    faqItems.forEach((item, index) => {
+                        item.style.animationDelay = `${index * 0.1}s`;
+                        item.style.animation = 'slideInRight 0.6s ease-out forwards';
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
